@@ -1,0 +1,30 @@
+name            = "netlab-upload"
+main            = "src/worker.js"
+compatibility_date = "2024-04-01"
+
+#
+# Worker-level CPU / memory limits.
+# The free tier allows 10 ms CPU per request; this is sufficient for the
+# upload workload.  Tighten the limit here if you want extra safety.
+#
+# [limits]
+# cpu_ms = 10
+
+#
+# Secrets – never commit real values.  Set them with:
+#   wrangler secret put GITHUB_TOKEN
+#   wrangler secret put GITHUB_OWNER
+#   wrangler secret put GITHUB_REPO
+#
+# The secrets are automatically injected into the `env` parameter of the
+# fetch handler at runtime.
+
+#
+# Rate limiting (requires a Cloudflare paid plan).
+# Uncomment and adjust to protect the endpoint against DoS/abuse.
+#
+# [[unsafe.bindings]]
+# name = "RATE_LIMITER"
+# type = "ratelimit"
+# namespace_id = "0"
+# simple = { limit = 60, period = 60 }  # max 60 requests / minute per IP

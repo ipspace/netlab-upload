@@ -1,0 +1,16 @@
+{
+  "name": "netlab-upload",
+  "version": "1.0.0",
+  "description": "Cloudflare Worker that uploads netlab usage reports to a GitHub repository",
+  "private": true,
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "test": "node --test test/",
+    "lint": "eslint src/ local/ test/"
+  },
+  "devDependencies": {
+    "wrangler": "^3.57.0",
+    "eslint": "^9.0.0"
+  }
+}
